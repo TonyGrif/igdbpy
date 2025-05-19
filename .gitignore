@@ -1,5 +1,5 @@
-# Due to env variable settings
-conftest.py
+# Testing scripts
+scripts/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
