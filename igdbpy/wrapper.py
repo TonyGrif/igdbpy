@@ -48,7 +48,7 @@ class IgdbWrapper:
         res.raise_for_status()
         return list(json.loads(res.text))
 
-    def request_game(self, field_query: str) -> Dict:
+    def request_game(self, field_query: str) -> List[Dict]:
         """Make a request on the game endpoint
 
         Args:
@@ -57,7 +57,7 @@ class IgdbWrapper:
         Throws:
             Request error on bad status code
         """
-        raise NotImplementedError
+        return self.make_request("games", field_query)
 
     def _generic_header(self) -> Dict:
         return {

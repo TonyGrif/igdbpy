@@ -32,3 +32,12 @@ class TestIgdbWrapper:
         assert jstr["start_date"] == 1262217600
         assert jstr["country"] == 840
         assert len(jstr["developed"]) == 6
+
+    def test_game_endpoint(self, wrapper):
+        jstr = wrapper.request_game("fields *;")
+        assert len(jstr) == 10
+
+        jstr = wrapper.request_game("fields genres,name,themes; where id = 113112;")[0]
+        assert len(jstr["genres"]) == 4
+        assert jstr["name"] == "Hades"
+        assert len(jstr["themes"]) == 3
