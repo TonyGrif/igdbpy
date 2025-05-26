@@ -1,6 +1,6 @@
 [project]
 name = "igdbpy"
-version = "0.1.0"
+version = "0.1.1"
 description = "Python wrapper around the IGDB API"
 authors = [{name = "TonyGrif", email = "TonyGriffin2000@gmail.com"}]
 license = "MIT"
