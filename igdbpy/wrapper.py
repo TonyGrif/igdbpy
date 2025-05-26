@@ -14,6 +14,7 @@ class IgdbWrapper:
     Attributes:
         client_id: Your client ID
         access_token: Your generated access token
+        timeout: Number of seconds to wait before timing out a request
     """
 
     def __init__(self, client_id: str, access_token: str, timeout: int = 3) -> None:
@@ -35,7 +36,6 @@ class IgdbWrapper:
             endpoint: Specific endpoint to request
             field_query: The fields to gather and any filters placed on,
                 this must be in the form 'fields {fields,}; {filters};
-
         Throws:
             Request error on bad status code
         """
@@ -53,7 +53,6 @@ class IgdbWrapper:
 
         Args:
             field_query: The fields to gather and any filters placed on
-
         Throws:
             Request error on bad status code
         """
