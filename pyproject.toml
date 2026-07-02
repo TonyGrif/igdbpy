@@ -22,11 +22,18 @@ dev = [
     "types-requests>=2.32.0.20250515",
 ]
 
+[tool.mypy]
+ignore_missing_imports = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov --cov-report term-missing"
+
 [tool.ruff.lint]
 select = ["E", "F", "I"]
 
 [tool.poe.tasks]
-test = "pytest --cov --cov-report term-missing"
+test = "pytest"
 
 _imports = "ruff check --select I --fix ."
 _format = "ruff format ."
