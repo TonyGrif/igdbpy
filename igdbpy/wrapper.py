@@ -34,7 +34,7 @@ class IgdbWrapper:
         Args:
             endpoint: Specific endpoint to request
             field_query: The fields to gather and any filters placed on,
-                this must be in the form 'fields {fields,}; {filters};''
+                this must be in the form 'fields {fields,}; {filters};'
         Raises:
             Request error on bad status code
         """

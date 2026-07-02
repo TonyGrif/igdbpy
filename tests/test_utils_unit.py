@@ -4,8 +4,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from igdbpy import generate_api_key
-from igdbpy.utils import Token
+from igdbpy import Token, generate_api_key
 
 
 def test_generate_api_key_success() -> None:

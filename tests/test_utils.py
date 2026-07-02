@@ -1,6 +1,7 @@
 import os
 
 import pytest
+from requests.exceptions import HTTPError
 
 from igdbpy import generate_api_key
 
@@ -15,5 +16,5 @@ def test_api_key_success():
 
 @pytest.mark.live
 def test_api_key_fail():
-    with pytest.raises(Exception):
+    with pytest.raises(HTTPError):
         generate_api_key("no", "still_no")
