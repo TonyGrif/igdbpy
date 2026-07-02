@@ -6,7 +6,7 @@ A Python wrapper around the [Internet Game Database (IGDB)](https://www.igdb.com
 import igdbpy
 
 key = igdbpy.generate_api_key(ID, SECRET)
-wrapper = IgdbWrapper(ID, key)
+wrapper = igdbpy.IgdbWrapper(ID, key.access_token)
 
 data = wrapper.request_game(FIELD_QUERY)
 more_data = wrapper.make_request(ENDPOINT, FIELD_QUERY)

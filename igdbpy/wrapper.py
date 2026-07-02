@@ -1,7 +1,6 @@
 """This module defines the IGDB wrapper interface"""
 
-import json
-from typing import Dict, List
+from typing import Any
 
 import requests
 
@@ -29,14 +28,14 @@ class IgdbWrapper:
         self.access_token = access_token
         self.timeout = timeout
 
-    def make_request(self, endpoint: str, field_query: str) -> List[Dict]:
+    def make_request(self, endpoint: str, field_query: str) -> list[dict[str, Any]]:
         """Make a custom request on the IGDB API
 
         Args:
             endpoint: Specific endpoint to request
             field_query: The fields to gather and any filters placed on,
                 this must be in the form 'fields {fields,}; {filters};
-        Throws:
+        Raises:
             Request error on bad status code
         """
         res = requests.post(
@@ -46,19 +45,19 @@ class IgdbWrapper:
             timeout=self.timeout,
         )
         res.raise_for_status()
-        return list(json.loads(res.text))
+        return res.json()
 
-    def request_game(self, field_query: str) -> List[Dict]:
+    def request_game(self, field_query: str) -> list[dict[str, Any]]:
         """Make a request on the game endpoint
 
         Args:
             field_query: The fields to gather and any filters placed on
-        Throws:
+        Raises:
             Request error on bad status code
         """
         return self.make_request("games", field_query)
 
-    def _generic_header(self) -> Dict:
+    def _generic_header(self) -> dict[str, str]:
         return {
             "Client-ID": self.client_id,
             "Authorization": f"Bearer {self.access_token}",

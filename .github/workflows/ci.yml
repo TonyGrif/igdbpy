@@ -36,6 +36,5 @@ jobs:
       - name: Linting
         run: uv run poe lint
 
-      # Removed due to necessity of API keys
-      # - name: Testing
-      #   run: uv run poe test
+      - name: Testing
+        run: uv run poe test

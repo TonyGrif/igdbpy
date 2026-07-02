@@ -28,12 +28,14 @@ ignore_missing_imports = false
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "--cov --cov-report term-missing"
+markers = ["live: marks tests that require live IGDB API credentials (skip with 'poe test', run all with 'poe testlive')"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I"]
 
 [tool.poe.tasks]
-test = "pytest"
+test = "pytest -m 'not live'"
+testlive = "pytest"
 
 _imports = "ruff check --select I --fix ."
 _format = "ruff format ."

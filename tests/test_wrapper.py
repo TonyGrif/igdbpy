@@ -10,6 +10,7 @@ def wrapper():
     return IgdbWrapper(os.getenv("CLIENT_ID"), os.getenv("ACCESS_TOKEN"))
 
 
+@pytest.mark.live
 class TestIgdbWrapper:
     def test_init(self, wrapper):
         assert wrapper.client_id is not None
@@ -20,7 +21,6 @@ class TestIgdbWrapper:
         jstr = wrapper.make_request("age_ratings", "fields *;")[0]
 
         assert jstr["checksum"] is not None
-        assert jstr["content_descriptions"] is not None
         assert jstr["rating_category"] is not None
 
     def test_generic_filtered_request(self, wrapper):

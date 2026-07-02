@@ -1,9 +1,8 @@
 """Utility functions"""
 
-import json
 from dataclasses import dataclass
 
-from requests import post
+import requests
 
 
 @dataclass
@@ -30,10 +29,10 @@ def generate_api_key(client_id: str, client_secret: str, timeout: int = 5) -> To
         timeout: Number of seconds to wait before timing out
     Returns:
         Token instance generated in request
-    Throws:
+    Raises:
         Request exceptions based on status code
     """
-    res = post(
+    res = requests.post(
         "https://id.twitch.tv/oauth2/token",
         params=[
             ("client_id", client_id),
@@ -44,5 +43,5 @@ def generate_api_key(client_id: str, client_secret: str, timeout: int = 5) -> To
     )
     res.raise_for_status()
 
-    data = json.loads(res.text)
+    data = res.json()
     return Token(data["access_token"], data["expires_in"], data["token_type"])
